@@ -24,6 +24,30 @@
           "value": "这个商刻画 A347855 在模 3 余 2 的子列上的额外整除性。它取整数值意味着该子列的每一项 \\(a(3n+2)\\) 都能被 \\(3^{3n+2}\\) 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the product has factors 2,5,8, and c(0)=8!/(4!·1!·2·5·8)=21. The source relation gives a(2)=189.",
+        "correspondence": {
+          "conclusion": "Each rational c(n) lies in the image of ℤ → ℚ, expressed by ∃ z : ℤ, (z : ℚ) = balaAuxC n.",
+          "correspondence": "The frozen English and translated Chinese statements, reviewed with the official Lean file, agree on the numerator, all denominator factors and the integer-valued range. The range bound is exclusive in Lean, so the largest k equals the source’s inclusive endpoint 3n+2.",
+          "definitions": "Numerator (12n+8)!, denominator (6n+4)! times (3n+1)! times the product of 3n+3k+2 over k=0 through 3n+2 inclusive. Lean uses Nat.factorial, rational casts, and Finset.range (3*n+3), which contains the source indices exactly.",
+          "hypotheses": "The only restriction is n a nonnegative integer. Every denominator factor is positive for all such n.",
+          "reviewer": "site-review-O7F8mjk_pW-PdAkJ7V8rtL0N_COJsOXXs5PMWQmbZJQ",
+          "scope": "The specific c(n) conjecture at residue 2 modulo 3. A347855 parent integrality, b(n) at residue 1, supercongruences, and algebraicity of the generating function are separate questions.",
+          "source_statement": "Peter Bala’s June 28, 2026 FORMULA contribution makes the explicit conjecture that c(n) appears to be integral, for the displayed quotient associated with a(3n+2). OEIS A347855 history entry #25 supplies the dated insertion, and internal revision #31 retains it. The offset is zero."
+        },
+        "dependencies": "The target uses Mathlib factorials, finite products and rational casts. The Gamma quotient and the identity a(3n+2)=3^(3n+2)c(n) explain the source and serve as context.",
+        "domains": "Index and factorial arguments in ℕ, quotient and product in ℚ, witness in ℤ. The Gamma expression for the parent sequence lives in ℝ.",
+        "evidence": {
+          "audit_sha256": "cffe16f21a6c388572c538fd4c6311f8690420cf11bc0890b2219f577c137de5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a704e9cfb807b1b501cb6cabe7678c7331ce86b690567b82548de05735e9473"
+        },
+        "nonvacuity": "All n in ℕ are included and the denominator is strictly positive. The target is an unconditional assertion about the defined quotient.",
+        "preparer": "site-publication-f9815c901a07b8f36b15ee27359539c0defb6bd3",
+        "reviewer": "site-review-O7F8mjk_pW-PdAkJ7V8rtL0N_COJsOXXs5PMWQmbZJQ",
+        "source_sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23",
+        "target_digest": "5cf40345cf24673436560997b9c48034932d4a95a275868dccddc5901150b38f"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "f9815c901a07b8f36b15ee27359539c0defb6bd3",
         "sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5cf40345cf24673436560997b9c48034932d4a95a275868dccddc5901150b38f"
     }
   }
