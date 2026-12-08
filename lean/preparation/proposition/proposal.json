@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\[c(n)=\\frac{(12n+8)!}{(6n+4)!\\,(3n+1)!\\,\\displaystyle\\prod_{k=0}^{3n+2}(3n+3k+2)}.\\]",
+      "id": "quotient",
+      "lean_fragment": "def balaAuxC (n : ℕ) : ℚ :=\n  (Nat.factorial (12 * n + 8) : ℚ) /\n    ((Nat.factorial (6 * n + 4) : ℚ) * (Nat.factorial (3 * n + 1) : ℚ) *\n      ∏ k ∈ Finset.range (3 * n + 3), ((3 * n + 3 * k + 2 : ℕ) : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(c(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\).",
+      "id": "all-indices-integrality",
+      "lean_fragment": "∀ n : ℕ, ∃ z : ℤ, (z : ℚ) = balaAuxC n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9815c901a07b8f36b15ee27359539c0defb6bd3",
+  "reading": {
+    "en": {
+      "contribution": "Formalizes the displayed rational quotient and integrality at every nonnegative index, including zero.",
+      "credit": "Peter Bala proposed the parent integrality in his August 2016 note (p. 5) and the auxiliary c(n) conjecture in the June 28, 2026 OEIS contribution. Roberto Blanco Gómez’s October 16, 2026 preprint, DOI 10.5281/zenodo.23426707, gives the valuation formula and parent integrality in Theorem 1.3(i) and Corollary 1.5. The auxiliary conjecture follows from these results via the base-3 digit sum bound and Bala’s formula. TrureTuring formalized the auxiliary conjecture as OeisA347855BalaAuxCIntegral.result at 6a75e45ffa17e072af804ba14016546336421869, PR #21261.",
+      "motivation": "Bala’s factorization isolates the divisibility of a(3n+2) by 3^(3n+2) in the Gamma-defined sequence A347855.",
+      "statement": "For each nonnegative integer \\(n\\), set\n\\[c(n)=\\frac{(12n+8)!}{(6n+4)!\\,(3n+1)!\\,\\displaystyle\\prod_{k=0}^{3n+2}(3n+3k+2)}.\\]\nProve that \\(c(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\).",
+      "title": "Bala’s integrality conjecture for the auxiliary quotient c(n) of OEIS A347855"
+    },
+    "zh": {
+      "contribution": "逐项形式化原文的有理数商及两个乘积端点，陈述其在所有非负整数指标上的整值性。",
+      "credit": "Peter Bala 于 2026 年 6 月 28 日在 OEIS A347855 的公式条目提出此猜想。Roberto Blanco Gómez 在 2026 年 10 月 16 日预印本的定理 1.3(i) 和推论 1.5 给出可用的估值公式及母数列整值性，由此结合数位和估计与 Bala 的恒等式可推出辅助猜想。TrureTuring 在固定提交 6a75e45ffa17e072af804ba14016546336421869 提供了完整 Lean 证明，对应 PR #21261。",
+      "motivation": "Bala 由 OEIS A347855 中模 3 余 2 的子列提取出辅助商，考察 a(3n+2) 被 3^(3n+2) 整除的性质。",
+      "statement": "对每个非负整数 \\(n\\)，定义\n\\[c(n)=\\frac{(12n+8)!}{(6n+4)!\\,(3n+1)!\\,\\displaystyle\\prod_{k=0}^{3n+2}(3n+3k+2)}.\\]\n证明对所有 \\(n\\ge 0\\)，都有 \\(c(n)\\in\\mathbb{Z}\\)。",
+      "title": "Bala 关于 OEIS A347855 的辅助商 c(n) 的整值性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-060450-C9A2-BalaA347855AuxiliaryCIntegrality",
+  "review_scope": {
+    "boundary_cases": "At n=0 the product has factors 2,5,8, and c(0)=8!/(4!·1!·2·5·8)=21. The source relation gives a(2)=189.",
+    "correspondence": {
+      "conclusion": "Each rational c(n) lies in the image of ℤ → ℚ, expressed by ∃ z : ℤ, (z : ℚ) = balaAuxC n.",
+      "correspondence": "The frozen English and translated Chinese statements, reviewed with the official Lean file, agree on the numerator, all denominator factors and the integer-valued range. The range bound is exclusive in Lean, so the largest k equals the source’s inclusive endpoint 3n+2.",
+      "definitions": "Numerator (12n+8)!, denominator (6n+4)! times (3n+1)! times the product of 3n+3k+2 over k=0 through 3n+2 inclusive. Lean uses Nat.factorial, rational casts, and Finset.range (3*n+3), which contains the source indices exactly.",
+      "hypotheses": "The only restriction is n a nonnegative integer. Every denominator factor is positive for all such n.",
+      "reviewer": "site-review-O7F8mjk_pW-PdAkJ7V8rtL0N_COJsOXXs5PMWQmbZJQ",
+      "scope": "The specific c(n) conjecture at residue 2 modulo 3. A347855 parent integrality, b(n) at residue 1, supercongruences, and algebraicity of the generating function are separate questions.",
+      "source_statement": "Peter Bala’s June 28, 2026 FORMULA contribution makes the explicit conjecture that c(n) appears to be integral, for the displayed quotient associated with a(3n+2). OEIS A347855 history entry #25 supplies the dated insertion, and internal revision #31 retains it. The offset is zero."
+    },
+    "dependencies": "The target uses Mathlib factorials, finite products and rational casts. The Gamma quotient and the identity a(3n+2)=3^(3n+2)c(n) explain the source and serve as context.",
+    "domains": "Index and factorial arguments in ℕ, quotient and product in ℚ, witness in ℤ. The Gamma expression for the parent sequence lives in ℝ.",
+    "nonvacuity": "All n in ℕ are included and the denominator is strictly positive. The target is an unconditional assertion about the defined quotient.",
+    "preparer": "site-publication-f9815c901a07b8f36b15ee27359539c0defb6bd3",
+    "reviewer": "site-review-O7F8mjk_pW-PdAkJ7V8rtL0N_COJsOXXs5PMWQmbZJQ",
+    "source_sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23",
+    "target_digest": "5cf40345cf24673436560997b9c48034932d4a95a275868dccddc5901150b38f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A347855, internal format, final formula in Peter Bala’s June 28, 2026 %F contribution, identified by a(3*n+2) and c(n). The sequence starts at index 0 (%O).",
+    "path": "README.md",
+    "prior_credit": "Bala posed this auxiliary conjecture on June 28, 2026. Blanco Gómez’s Corollary 1.5 proves integrality of the parent A347855. With m = 3n+2, Theorem 1.3(i) gives v_3(a(m)) = m + (s_3(2m) + s_3(m) − s_3(4m))/2, where s_3 is the base-3 digit sum. Digit-sum subadditivity applied to 4m = 2m+2m and 4m = 3m+m bounds s_3(4m) by both 2s_3(2m) and 2s_3(m), hence by their average. Thus 3^m divides a(m), and Bala’s identity gives integral c(n). This is a deduction from the preprint’s results. TrureTuring supplies the formal proof of the auxiliary statement in D5.S3.Arith.FactorialRatio.OeisA347855BalaAuxCIntegral.result at 6a75e45ffa17e072af804ba14016546336421869. See upstream PR #21261 and issue #18693 for its provenance.",
+    "revision": "f9815c901a07b8f36b15ee27359539c0defb6bd3",
+    "sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23"
+  },
+  "source_digest": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23",
+  "sources": {
+    "README.md": {
+      "sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Rat.Cast.Defs\n\n/-- The auxiliary quotient in Bala's June 28, 2026 formula for A347855. -/\ndef balaAuxC (n : ℕ) : ℚ :=\n  (Nat.factorial (12 * n + 8) : ℚ) /\n    ((Nat.factorial (6 * n + 4) : ℚ) * (Nat.factorial (3 * n + 1) : ℚ) *\n      ∏ k ∈ Finset.range (3 * n + 3), ((3 * n + 3 * k + 2 : ℕ) : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ z : ℤ, (z : ℚ) = balaAuxC n\n",
+    "state": "preparing",
+    "target_digest": "5cf40345cf24673436560997b9c48034932d4a95a275868dccddc5901150b38f"
+  },
+  "target_id": "proposition"
+}
