@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-060450-C9A2-BalaA347855AuxiliaryCIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer \\(n\\), set\n\\[c(n)=\\frac{(12n+8)!}{(6n+4)!\\,(3n+1)!\\,\\displaystyle\\prod_{k=0}^{3n+2}(3n+3k+2)}.\\]\nProve that \\(c(n)\\in\\mathbb{Z}\\) for every \\(n\\ge 0\\).",
+          "title": "Bala’s integrality conjecture for the auxiliary quotient c(n) of OEIS A347855",
+          "value": "The quotient measures the extra divisibility of A347855 on the residue class \\(2\\bmod 3\\). Its integrality requires \\(a(3n+2)\\) to be divisible by \\(3^{3n+2}\\) at every index in that class."
+        },
+        "zh": {
+          "statement": "对每个非负整数 \\(n\\)，定义\n\\[c(n)=\\frac{(12n+8)!}{(6n+4)!\\,(3n+1)!\\,\\displaystyle\\prod_{k=0}^{3n+2}(3n+3k+2)}.\\]\n证明对所有 \\(n\\ge 0\\)，都有 \\(c(n)\\in\\mathbb{Z}\\)。",
+          "title": "Bala 关于 OEIS A347855 的辅助商 c(n) 的整值性猜想",
+          "value": "这个商刻画 A347855 在模 3 余 2 的子列上的额外整除性。它取整数值意味着该子列的每一项 \\(a(3n+2)\\) 都能被 \\(3^{3n+2}\\) 整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A347855, internal format, final formula in Peter Bala’s June 28, 2026 %F contribution, identified by a(3*n+2) and c(n). The sequence starts at index 0 (%O).",
+        "path": "README.md",
+        "prior_credit": "Bala posed this auxiliary conjecture on June 28, 2026. Blanco Gómez’s Corollary 1.5 proves integrality of the parent A347855. With m = 3n+2, Theorem 1.3(i) gives v_3(a(m)) = m + (s_3(2m) + s_3(m) − s_3(4m))/2, where s_3 is the base-3 digit sum. Digit-sum subadditivity applied to 4m = 2m+2m and 4m = 3m+m bounds s_3(4m) by both 2s_3(2m) and 2s_3(m), hence by their average. Thus 3^m divides a(m), and Bala’s identity gives integral c(n). This is a deduction from the preprint’s results. TrureTuring supplies the formal proof of the auxiliary statement in D5.S3.Arith.FactorialRatio.OeisA347855BalaAuxCIntegral.result at 6a75e45ffa17e072af804ba14016546336421869. See upstream PR #21261 and issue #18693 for its provenance.",
+        "revision": "f9815c901a07b8f36b15ee27359539c0defb6bd3",
+        "sha256": "707c7f3bc839298d7dc3894f294495c5559cfa46fbea0ca2e7f185dc47259e23"
+      },
+      "state": "preparing",
+      "target_digest": "5cf40345cf24673436560997b9c48034932d4a95a275868dccddc5901150b38f"
+    }
+  }
 }
